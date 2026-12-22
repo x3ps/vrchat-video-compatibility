@@ -19,6 +19,8 @@ weight = 4
 
 ## URL permissions
 
+GitHub Pages redirects `x3ps.github.io` to `x3ps.dev` for this project. Allow both hostnames where required. To isolate a redirect problem, compare the same file at `https://x3ps.dev/vrchat-video-compatibility/media/` using the manual URL field.
+
 `x3ps.github.io`, VK, RUTUBE and many other services are outside the [VRChat trusted list](https://creators.vrchat.com/worlds/udon/video-players/www-whitelist/). Only for sources you trust, enable **Allow Untrusted URLs** in the client. For **Public** and **Group Public** instances the creator must also add the full hostnames to **Video Player Allowed Domains** for the world on the VRChat website, even for built-in URLs. Check the actual destination after redirects. A trusted page does not guarantee access to its media host. Android requires HTTPS.
 
 ## Run a comparison

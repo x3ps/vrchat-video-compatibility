@@ -19,7 +19,7 @@ Use `--force` only to replace an intact generated suite. GitHub Actions publishe
 
 [Restore VPM packages](https://vcc.docs.vrchat.com/vpm/source-control/) before opening the project in Unity 2022.3.22f1 (Worlds 3.10.7). Open `Assets/Scenes/VideoLab.unity`. To rebuild, generate Matrix first, make Python 3.11+ available to Unity (`python3` on Linux, `python` on Windows), then use **Tools → Video Lab → Configure**. Select **Use GitHub Pages** or run `nix develop ./dev -c videolab-serve` and select **Use localhost** on the same PC. Save hosting URLs explicitly, rebuild and save the scene. The scene and catalog are public: never enter private or signed links. For custom R2/Bunny domains, add the hostname to the entry's `domains` first.
 
-For GitHub Pages, VK and RUTUBE, enable **Allow Untrusted URLs** only if you trust the source. Public and Group Public instances also require the creator to add full hostnames to **Video Player Allowed Domains**, including built-in links. [VRChat rules](https://creators.vrchat.com/worlds/udon/video-players/www-whitelist/)
+For GitHub Pages, VK and RUTUBE, enable **Allow Untrusted URLs** only if you trust the source. Public and Group Public instances also require the creator to add full hostnames to **Video Player Allowed Domains**, including built-in links. Include both `x3ps.github.io` and `x3ps.dev`: GitHub redirects the project to [the account's Pages domain](https://x3ps.dev/vrchat-video-compatibility/). [VRChat rules](https://creators.vrchat.com/worlds/udon/video-players/www-whitelist/)
 
 ## Reports
 
