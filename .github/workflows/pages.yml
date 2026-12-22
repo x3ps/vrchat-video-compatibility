@@ -1,4 +1,4 @@
-name: Video Lab Pages
+name: VRCVC Pages
 on:
   pull_request:
   push:

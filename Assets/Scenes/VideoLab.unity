@@ -6267,7 +6267,7 @@ GameObject:
   - component: {fileID: 1421929675}
   - component: {fileID: 1421929674}
   m_Layer: 0
-  m_Name: VIDEO LAB    /    1080p     25 FPS
+  m_Name: Header
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6305,7 +6305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.39607844, g: 0.89411765, b: 0.76862746, a: 1}
+  m_Color: {r: 0.9137255, g: 0.94509804, b: 0.9843137, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6321,11 +6321,11 @@ MonoBehaviour:
     m_MaxSize: 32
     m_Alignment: 3
     m_AlignByGeometry: 0
-    m_RichText: 0
+    m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: VIDEO LAB    /    1080p     25 FPS
+  m_Text: <b>VRC<color=#65E4C4>VC</color></b>    /    1080p     25 FPS
 --- !u!222 &1421929675
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6425,7 +6425,7 @@ GameObject:
   - component: {fileID: 1538474931}
   - component: {fileID: 1538474930}
   m_Layer: 0
-  m_Name: Video Lab
+  m_Name: VRCVC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8749,7 +8749,7 @@ GameObject:
   - component: {fileID: 1922428343}
   - component: {fileID: 1922428342}
   m_Layer: 0
-  m_Name: VIDEO LAB
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8803,11 +8803,11 @@ MonoBehaviour:
     m_MaxSize: 92
     m_Alignment: 4
     m_AlignByGeometry: 0
-    m_RichText: 0
+    m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: VIDEO LAB
+  m_Text: "<b>VRC<color=#65E4C4>VC</color></b> \u2014 Video Compatibility"
 --- !u!222 &1922428343
 CanvasRenderer:
   m_ObjectHideFlags: 0
