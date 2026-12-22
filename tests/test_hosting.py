@@ -27,6 +27,12 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(trusted['Twitch.TV'], '*.twitch.tv, *.ttvnw.net, *.twitchcdn.net')
         self.assertEqual(trusted['VRCDN'], '*.vrcdn.live, *.vrcdn.video, *.vrcdn.cloud')
 
+    def test_experimental_ids_must_reference_unique_hosts(self):
+        data = json.loads(hosting.CATALOG.read_text(encoding='utf-8'))
+        for ids in ('drive', [None], ['unknown'], ['manual'], ['h264-aac-mp4'], ['drive', 'drive']):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                hosting.validate(dict(data, experimental=ids))
+
     def test_bad_rows(self):
         for field, value in [('kind', 'stream'), ('group', 'personal'), ('id', 'manual'),
                              ('id', 'h264-aac-mp4'), ('id', 'youtube'), ('id', 'test 1'), ('url', None)]:
