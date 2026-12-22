@@ -1,0 +1,29 @@
+{{ $catalog := hugo.Data.hosting }}
+<div class="note">
+  <a href="{{ $catalog.whitelist }}">{{ T "whitelist" }} ↗</a> · {{ $catalog.revision }}
+  <p>{{ T "warning" }} <a href="{{ relref . "guide" }}">{{ T "getStarted" }} →</a></p>
+</div>
+{{ range $group := slice "trusted" "regional" "community" }}
+  {{ $hosts := where $catalog.hosts "group" $group }}
+  <section>
+    <h2>{{ T $group }} · {{ len $hosts }}</h2>
+    <p>{{ T "configured" }}: {{ len (where $hosts "url" "ne" "") }} / {{ len $hosts }}</p>
+    <ul class="hosts">
+      {{ range $hosts }}
+        <li>
+          <span class="tag">{{ T .kind }}</span>
+          <h3>{{ .name }}</h3>
+          <p>{{ .domains }}</p>
+          <div class="actions">
+            {{ if .url }}
+              <a href="{{ .url }}" rel="noreferrer">{{ T "open" }} ↗</a>
+            {{ else }}
+              <span>{{ T "notConfigured" }}</span>
+            {{ end }}
+            {{ if and .source (ne .source .url) }}<a href="{{ .source }}" rel="noreferrer">{{ T "source" }} ↗</a>{{ end }}
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} · Video Lab / VRChat</title>
+  <meta name="description" content="{{ .Description }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+  <link rel="stylesheet" href="{{ "lab.css" | relURL }}">
+  <script defer src="{{ "lab.js" | relURL }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ T "skip" }}</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="{{ site.Home.RelPermalink }}"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect width="34" height="30" rx="8" fill="currentColor"/><path fill="#a4ffcf" d="M8 7v16l13-8z"/><path stroke="white" stroke-width="3" d="M25 8v14"/></svg>Video Lab</a>
+      <nav aria-label="{{ T "sections" }}">
+        {{ range site.RegularPages.ByWeight }}
+          <a {{ if eq $ . }}aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </nav>
+      <div class="langs">{{ range .AllTranslations }}
+        <a lang="{{ .Language.Lang }}" title="{{ .Language.Label }}" {{ if eq .Language.Lang $.Language.Lang }}aria-current="true"{{ end }} href="{{ .RelPermalink }}">{{ upper .Language.Lang }}</a>
+      {{ end }}</div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="wrap"><span>Video Lab · {{ T "independent" }}</span><a href="https://github.com/x3ps/vrchat-video-compatibility">GitHub ↗</a></footer>
+</body>
+</html>

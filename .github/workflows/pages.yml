@@ -1,0 +1,62 @@
+name: Video Lab Pages
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'reports/**'
+      - 'site/**'
+      - 'dev/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - name: Validate workflow
+        run: nix develop ./dev -c actionlint
+      - name: Check catalogs and report handling
+        run: nix develop ./dev -c python -m unittest discover -s tests
+      - name: Generate and probe matrix
+        run: nix develop ./dev -c python tools/generate.py --suite matrix
+      - name: Build bilingual project site
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          [[ $OWNER =~ ^[a-zA-Z0-9-]+$ && $REPO =~ ^[a-zA-Z0-9_.-]+$ ]]
+          nix develop ./dev -c tools/build-site.sh "https://${OWNER,,}.github.io/${REPO}/"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: generated/public
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

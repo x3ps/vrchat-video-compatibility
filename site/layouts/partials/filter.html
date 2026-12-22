@@ -1,0 +1,9 @@
+{{ $key := .key }}
+<label>{{ T (cond (eq $key "id") "testID" $key) }}
+  <select name="{{ $key }}">
+    <option value="">{{ T "all" }}</option>
+    {{ range uniq (collections.Apply .rows "index" "." $key) }}
+      <option value="{{ . }}">{{ . }}</option>
+    {{ end }}
+  </select>
+</label>

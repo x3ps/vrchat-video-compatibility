@@ -1,0 +1,69 @@
+{{ define "main" }}
+  {{ $tests := hugo.Data.manifest.tests }}
+  {{ $hosts := hugo.Data.hosting.hosts }}
+  {{ $bytes := 0 }}
+  {{ range $tests }}{{ $bytes = add $bytes .bytes }}{{ end }}
+  <div class="hero">
+    <div>
+      <span class="tag">VRChat / AVPro + Unity</span>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+      <div class="actions">
+        <a class="button primary" href="{{ relref . "videos" }}">{{ T "openVideos" }} →</a>
+        <a class="button" href="{{ relref . "guide" }}">{{ T "getStarted" }}</a>
+      </div>
+    </div>
+    {{ with index $tests 0 }}
+      <div class="scope" aria-hidden="true">
+        <div><span>VL / 01</span><span>{{ .width }} × {{ .height }}</span></div>
+        <svg viewBox="0 0 480 200">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#fff" opacity=".55"/></pattern>
+          </defs>
+          {{ range $i, $color := slice "#efeff6" "#fff081" "#6cf1ea" "#94ffc2" "#ea94ff" "#ff796f" "#8582ff" "#494377" }}
+            <rect x="{{ mul $i 60 }}" width="60" height="160" fill="{{ $color }}"/>
+            <rect x="{{ mul $i 60 }}" y="160" width="60" height="40" fill="white" opacity="{{ div $i 7.0 }}"/>
+          {{ end }}
+          <rect width="480" height="200" fill="url(#grid)"/>
+          <g transform="translate(240 100)">
+            <circle r="90" stroke="#231f35" fill="none" stroke-width="10" stroke-dasharray="2 6.8357"/>
+            <circle r="80" fill="#231f35"/>
+            <circle r="69" fill="none" stroke="#87829e"/>
+            <path d="M-111 0h62M111 0H49M0-100v50M0 100V50" stroke="white" stroke-width="2"/>
+            <path d="M-19-34v68L36 0z" fill="#a4ffcf"/>
+          </g>
+        </svg>
+        <div><span>BBB / {{ strings.TrimSuffix "/1" .fps }} FPS</span><span>00:00:{{ .duration_s }}:00</span></div>
+      </div>
+    {{ end }}
+  </div>
+  <section>
+    <h2>{{ T "kit" }}</h2>
+    <div class="metrics">
+      <div>{{ T "files" }}<strong>{{ len $tests }}</strong></div>
+      <div>{{ T "volume" }}<strong>{{ printf "%.1f" (div $bytes 1000000.0) }} MB</strong></div>
+      <div>{{ T "transfer" }}<strong>≈ {{ printf "%.1f" (div $bytes 500000.0) }} MB</strong></div>
+    </div>
+    <p>{{ T "quota" }} <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">GitHub Pages ↗</a></p>
+    <div class="spread">
+      {{ range $key := slice "container" "bit_depth" "video" "audio" }}
+        <div class="panel">
+          <h3>{{ T $key }}</h3>
+          {{ range $value := uniq (collections.Apply $tests "index" "." $key) }}
+            {{ $n := len (where $tests $key $value) }}
+            <div class="distribution"><span>{{ upper (string $value) }}</span><div><div style="width:{{ div (mul 100.0 $n) (len $tests) }}%"></div></div>{{ $n }}</div>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </section>
+  <section class="spread">
+    <div class="panel"><h2><a href="{{ relref . "hosting" }}">{{ T "hosting" }} →</a></h2>
+      <p>{{ T "configured" }}: {{ len (where $hosts "url" "ne" "") }} / {{ len $hosts }}. {{ T "notProof" }}</p>
+    </div>
+    <div class="panel"><h2><a href="{{ relref . "results" }}">{{ T "results" }} →</a></h2>
+      <p>{{ T "reports" }}: {{ hugo.Data.stats.reports }}. {{ if not hugo.Data.stats.reports }}{{ T "noResults" }}.{{ end }}</p>
+    </div>
+  </section>
+  {{ partial "credit" . }}
+{{ end }}

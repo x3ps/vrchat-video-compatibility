@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <div class="intro">
+    <span class="tag">VRChat / Video Lab</span>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  {{ if eq .File.ContentBaseName "guide" }}
+    <div class="reader"><aside>{{ .TableOfContents }}</aside><article>{{ .Content }}</article></div>
+  {{ else }}
+    {{ partial .File.ContentBaseName . }}
+  {{ end }}
+{{ end }}

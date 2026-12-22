@@ -1,0 +1,12 @@
+baseURL = 'https://x3ps.github.io/vrchat-video-compatibility/'
+title = 'Video Lab'
+defaultContentLanguage = 'en'
+disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap', 'robotsTXT', '404']
+
+[languages.en]
+weight = 1
+label = 'English'
+
+[languages.ru]
+weight = 2
+label = 'Русский'

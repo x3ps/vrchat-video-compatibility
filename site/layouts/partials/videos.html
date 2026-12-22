@@ -1,0 +1,34 @@
+{{ $tests := hugo.Data.manifest.tests }}
+<div class="catalog">
+  <div>
+    <form class="filters" hidden>
+      {{ range slice "container" "video" "audio" "bit_depth" }}
+        {{ partial "filter" (dict "key" . "rows" $tests) }}
+      {{ end }}
+      <button type="reset">{{ T "reset" }}</button>
+      <output>{{ len $tests }} / {{ len $tests }}</output>
+    </form>
+    <ul class="clips">
+      {{ range $tests }}
+        <li data-row data-container="{{ .container }}" data-video="{{ .video }}" data-audio="{{ .audio }}" data-bit_depth="{{ .bit_depth }}">
+          <div class="spec"><span class="badge">{{ upper .container }}</span><b>{{ .id }}</b></div>
+          <p>{{ upper .video }} · {{ .bit_depth }} {{ T "bit" }} · {{ upper .audio }} · {{ printf "%.2f" (div .bytes 1000000.0) }} MB</p>
+          <div class="actions">
+            <button type="button" data-preview hidden>{{ T "preview" }}</button>
+            <button type="button" data-copy="{{ .path | absURL }}" hidden>{{ T "copy" }}</button>
+            <a href="{{ .path | relURL }}" download>{{ T "download" }}</a>
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+  <div class="monitor" id="preview" hidden>
+    <h2 tabindex="-1">{{ T "choose" }}</h2>
+    <video controls playsinline preload="none"></video>
+    <p id="unsupported" role="alert" hidden>{{ T "unsupported" }}</p>
+    <a id="direct" href="#" hidden>{{ T "direct" }}</a>
+    <p>{{ T "browser" }}</p>
+  </div>
+</div>
+<div class="toast" role="status" data-success="{{ T "copied" }}" data-error="{{ T "copyError" }}"></div>
+{{ partial "credit" . }}

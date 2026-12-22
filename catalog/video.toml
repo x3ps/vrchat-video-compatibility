@@ -1,0 +1,166 @@
+[[case]]
+video = "h264"
+audio = "aac"
+container = "mp4"
+smoke = true
+
+[[case]]
+video = "hevc"
+audio = "aac"
+container = "mp4"
+smoke = true
+
+[[case]]
+video = "hevc-10bit"
+audio = "aac"
+container = "mp4"
+smoke = true
+
+[[case]]
+video = "av1"
+audio = "aac"
+container = "mp4"
+smoke = true
+
+[[case]]
+video = "av1-10bit"
+audio = "aac"
+container = "mp4"
+
+[[case]]
+video = "h264"
+audio = "aac"
+container = "mkv"
+smoke = true
+
+[[case]]
+video = "hevc"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "hevc-10bit"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "av1"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "av1-10bit"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "vp8"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "vp9"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "vp9-10bit"
+audio = "aac"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "mp3"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "opus"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "vorbis"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "flac"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "pcm"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "ac3"
+container = "mkv"
+
+[[case]]
+video = "h264"
+audio = "eac3"
+container = "mkv"
+
+[[case]]
+video = "vp8"
+audio = "opus"
+container = "webm"
+smoke = true
+
+[[case]]
+video = "vp9"
+audio = "opus"
+container = "webm"
+smoke = true
+
+[[case]]
+video = "vp9-10bit"
+audio = "opus"
+container = "webm"
+
+[[case]]
+video = "av1"
+audio = "opus"
+container = "webm"
+
+[[case]]
+video = "av1-10bit"
+audio = "opus"
+container = "webm"
+
+[[case]]
+video = "vp8"
+audio = "opus"
+container = "mkv"
+
+[[case]]
+video = "vp9"
+audio = "opus"
+container = "mkv"
+
+[[case]]
+video = "vp9-10bit"
+audio = "opus"
+container = "mkv"
+
+[[case]]
+video = "av1"
+audio = "opus"
+container = "mkv"
+
+[[case]]
+video = "av1-10bit"
+audio = "opus"
+container = "mkv"
+
+[[case]]
+video = "vp8"
+audio = "vorbis"
+container = "webm"
+
+[[case]]
+video = "vp9"
+audio = "vorbis"
+container = "webm"

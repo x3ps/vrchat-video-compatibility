@@ -1,0 +1,7 @@
+<section class="note">
+  {{ with hugo.Data.manifest.source }}
+    <h2><a href="{{ .url }}">{{ .title }}</a></h2>
+    <p>© 2008 <a href="https://peach.blender.org/about/">{{ .author }}</a> · <a href="{{ .license_url }}">{{ .license }}</a>. {{ T "changes" }}</p>
+  {{ end }}
+  <a href="{{ "manifest.json" | relURL }}">manifest.json</a> · <a href="{{ "ATTRIBUTION.txt" | relURL }}">ATTRIBUTION.txt</a>
+</section>

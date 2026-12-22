@@ -1,0 +1,46 @@
+{{ $stats := hugo.Data.stats }}
+{{ $hosts := hugo.Data.hosting.hosts }}
+{{ $tested := 0 }}
+{{ $attempted := where $stats.rows "attempts" "gt" 0 }}
+{{ range $hosts }}{{ if where $attempted "id" .id }}{{ $tested = add 1 $tested }}{{ end }}{{ end }}
+<div class="metrics">
+  <div>{{ T "reports" }}<strong>{{ $stats.reports }}</strong></div>
+  <div>{{ T "configured" }}<strong>{{ len (where $hosts "url" "ne" "") }} / {{ len $hosts }}</strong></div>
+  <div>{{ T "tested" }}<strong>{{ $tested }} / {{ len $hosts }}</strong></div>
+</div>
+{{ if $stats.rows }}
+  <p>{{ T "meaning" }}</p>
+  <form class="filters" hidden>
+    {{ range slice "platform" "engine" "id" }}
+      {{ partial "filter" (dict "key" . "rows" $stats.rows) }}
+    {{ end }}
+    <button type="reset">{{ T "reset" }}</button>
+    <output>{{ len $stats.rows }} / {{ len $stats.rows }}</output>
+  </form>
+  <table>
+    <thead><tr>{{ range slice "testID" "platform" "engine" "metric" "success" "picture" "sound" }}<th scope="col">{{ T . }}</th>{{ end }}</tr></thead>
+    <tbody>
+      {{ range $stats.rows }}
+        {{ $metric := "Complete" }}
+        {{ $id := .id }}
+        <tr data-row data-id="{{ .id }}" data-platform="{{ .platform }}" data-engine="{{ .engine }}">
+          <th scope="row">{{ .id }}
+            {{ range where $hosts "id" $id }}
+              {{ $metric = cond (eq .kind "live") "LiveStarted" "Sampled" }}
+              <small>{{ .name }}</small>
+            {{ end }}
+          </th>
+          <td data-label="{{ T "platform" }}">{{ .platform }}</td>
+          <td data-label="{{ T "engine" }}">{{ .engine }}</td>
+          <td data-label="{{ T "metric" }}">{{ $metric }}</td>
+          <td data-label="{{ T "success" }}">{{ if .attempts }}{{ .success }} / {{ .attempts }}{{ else }}—{{ end }}</td>
+          <td data-label="{{ T "picture" }}">{{ if .picture_known }}{{ .picture_yes }} / {{ .picture_known }}{{ else }}—{{ end }}</td>
+          <td data-label="{{ T "sound" }}">{{ if .sound_known }}{{ .sound_yes }} / {{ .sound_known }}{{ else }}—{{ end }}</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+{{ else }}
+  <h2>{{ T "noResults" }}</h2>
+{{ end }}
+<p>{{ T "contribute" }} <a href="{{ relref . "guide" }}#export">{{ T "export" }} →</a></p>
