@@ -31,7 +31,7 @@ def check_url(url, domains, host_id):
 
 
 def validate(data):
-    if set(data) != {'hosts', 'revision', 'whitelist'} or not isinstance(data['hosts'], list):
+    if set(data) != {'hosts', 'revision', 'whitelist', 'experimental'} or not isinstance(data['hosts'], list):
         raise ValueError('Invalid hosting catalog')
     date.fromisoformat(data['revision'])
     check_url(data['whitelist'], ['creators.vrchat.com'], 'whitelist')
@@ -55,6 +55,11 @@ def validate(data):
             check_url(row['source'], [], 'source')
     generate.expect('hosting groups', Counter(h['group'] for h in data['hosts']),
                     {'trusted': 13, 'regional': 2, 'community': 13})
+    experimental = data['experimental']
+    host_ids = {row['id'] for row in data['hosts']}
+    if (not isinstance(experimental, list) or not all(isinstance(k, str) and k in host_ids for k in experimental)
+            or len(experimental) != len(set(experimental))):
+        raise ValueError('Experimental entries must be unique hosting IDs')
     return data['hosts']
 
 

@@ -11,9 +11,12 @@
     <ul class="hosts">
       {{ range $hosts }}
         <li>
-          <span class="tag">{{ T .kind }}</span>
+          <span class="tag">{{ T .kind }}{{ if in $catalog.experimental .id }} · {{ T "experimental" }}{{ end }}</span>
           <h3>{{ .name }}</h3>
           <p>{{ .domains }}</p>
+          {{ if .url }}
+            {{ with T (printf "probe_%s" .id) }}<small>{{ . }}</small>{{ end }}
+          {{ end }}
           <div class="actions">
             {{ if .url }}
               <a href="{{ .url }}" rel="noreferrer">{{ T "open" }} ↗</a>

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.17894346, g: 0.22406511, b: 0.30590874, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -6590,7 +6590,7 @@ MonoBehaviour:
   - Hyperbeam
   - Mixcloud
   - NicoNico
-  - Soundcloud
+  - SoundCloud
   - Topaz Chat
   - Twitch.TV
   - VRCDN
@@ -6707,19 +6707,19 @@ MonoBehaviour:
   - x3ps.github.io
   - x3ps.github.io
   - vod-progressive.akamaized.net
-  - '*.facebook.com, *.fbcdn.net'
+  - www.facebook.com
   - '*.googlevideo.com'
   - '*.hyperbeam.com, *.hyperbeam.dev'
-  - '*.mixcloud.com'
+  - www.mixcloud.com
   - www.nicovideo.jp
-  - soundcloud.com, *.sndcdn.com
+  - soundcloud.com
   - '*.topaz.chat'
-  - '*.twitch.tv, *.ttvnw.net, *.twitchcdn.net'
+  - www.twitch.tv
   - '*.vrcdn.live, *.vrcdn.video, *.vrcdn.cloud'
   - vimeo.com
-  - '*.youku.com'
+  - v.youku.com
   - www.youtube.com
-  - vkvideo.ru, vk.com
+  - vkvideo.ru
   - rutube.ru
   - video.blender.org
   - www.bilibili.com
@@ -6842,19 +6842,19 @@ MonoBehaviour:
   - url: https://x3ps.github.io/vrchat-video-compatibility/media/vp8-vorbis-webm.webm
   - url: https://x3ps.github.io/vrchat-video-compatibility/media/vp9-vorbis-webm.webm
   - url: 
+  - url: https://www.facebook.com/reel/1462666915213325/
   - url: 
   - url: 
-  - url: 
-  - url: 
+  - url: https://www.mixcloud.com/macedonia/sonic-solace-for-the-summer/
   - url: https://www.nicovideo.jp/watch/sm3527287
+  - url: https://soundcloud.com/scottbuckley/resonance-cc-by
   - url: 
-  - url: 
-  - url: 
+  - url: https://www.twitch.tv/nasa
   - url: 
   - url: https://vimeo.com/1084537
-  - url: 
+  - url: https://v.youku.com/v_show/id_XMjEwOTc0MzI0.html
   - url: https://www.youtube.com/watch?v=YE7VzlLtp-4
-  - url: 
+  - url: https://vkvideo.ru/video-127752789_456239032
   - url: https://rutube.ru/video/35e4287c57ee2ec557a1faf1b32ebbd8/
   - url: https://video.blender.org/videos/watch/bf1f3fb5-b119-4f9f-9930-8e20e892b898
   - url: https://www.bilibili.com/video/BV1Fb4111732/
@@ -6864,13 +6864,14 @@ MonoBehaviour:
   - url: https://upload.wikimedia.org/wikipedia/commons/1/18/Big_Buck_Bunny_Trailer_1080p.ogv
   - url: https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
   - url: 
-  - url: 
+  - url: https://drive.google.com/file/d/0ByeS4oOUV-49Zzh4R1J6R09zazQ/view
   - url: 
   - url: 
   - url: 
   - url: 
   smoke: 00000000010000000200000003000000050000001400000015000000
   groups: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000100000002000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000
+  experimental: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000100000000
   codecCount: 32
   input: {fileID: 1029650908}
   captions:
@@ -10338,15 +10339,15 @@ MonoBehaviour:
     - VRC.Udon.UdonBehaviour
     - VRC.Udon.UdonBehaviour
     - VRC.Udon.UdonBehaviour
-  - gameObject: {fileID: 0}
+  - gameObject: {fileID: 1538474929}
     ID: 14
     SerializedTypeNames:
     - VRC.Udon.UdonBehaviour
-  - gameObject: {fileID: 0}
+  - gameObject: {fileID: 1366208649}
     ID: 15
     SerializedTypeNames:
     - VRC.Udon.UdonBehaviour
-  - gameObject: {fileID: 0}
+  - gameObject: {fileID: 656995102}
     ID: 16
     SerializedTypeNames:
     - VRC.Udon.UdonBehaviour
