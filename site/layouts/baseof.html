@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ .Title }} · Video Lab / VRChat</title>
+  <title>{{ .Title }} · {{ site.Title }} / VRChat</title>
   <meta name="description" content="{{ .Description }}">
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+  {{ $icon := "container.svg" | relURL }}
+  <link rel="icon" type="image/svg+xml" href="{{ $icon }}">
   <link rel="stylesheet" href="{{ "lab.css" | relURL }}">
   <script defer src="{{ "lab.js" | relURL }}"></script>
 </head>
@@ -13,7 +15,10 @@
   <a class="skip" href="#main">{{ T "skip" }}</a>
   <header>
     <div class="wrap mast">
-      <a class="brand" href="{{ site.Home.RelPermalink }}"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect width="34" height="30" rx="8" fill="currentColor"/><path fill="#a4ffcf" d="M8 7v16l13-8z"/><path stroke="white" stroke-width="3" d="M25 8v14"/></svg>Video Lab</a>
+      <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}">
+        <img src="{{ $icon }}" width="36" height="36" alt="">
+        <span>VRC<span>VC</span></span>
+      </a>
       <nav aria-label="{{ T "sections" }}">
         {{ range site.RegularPages.ByWeight }}
           <a {{ if eq $ . }}aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ .Title }}</a>
@@ -27,6 +32,6 @@
   <main class="wrap" id="main">
     {{ block "main" . }}{{ end }}
   </main>
-  <footer class="wrap"><span>Video Lab · {{ T "independent" }}</span><a href="https://github.com/x3ps/vrchat-video-compatibility">GitHub ↗</a></footer>
+  <footer class="wrap"><span>{{ site.Title }} · {{ T "independent" }}</span><a href="https://github.com/x3ps/vrchat-video-compatibility">GitHub ↗</a></footer>
 </body>
 </html>

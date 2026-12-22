@@ -17,7 +17,7 @@ public class VideoLabBuilder : EditorWindow
 {
     public const string Local = "http://127.0.0.1:8765/";
     private const string Prefabs = "Packages/com.vrchat.worlds/Samples/UdonExampleScene/Prefabs/VideoPlayers/";
-    private const string RootName = "Video Lab";
+    private const string RootName = "VRCVC";
     public const string Pages = "https://x3ps.github.io/vrchat-video-compatibility/media/";
     private const string CatalogPath = "catalog/hosting.json";
     private static readonly string[] Groups = { "trusted", "regional", "community" };
@@ -34,10 +34,10 @@ public class VideoLabBuilder : EditorWindow
     [Serializable] private class Suite { public string suite; public Entry[] tests; }
     [Serializable] private class Entry { public string id, path; }
 
-    [MenuItem("Tools/Video Lab/Configure")]
+    [MenuItem("Tools/VRCVC/Configure")]
     private static void Configure()
     {
-        var window = GetWindow<VideoLabBuilder>("Video Lab");
+        var window = GetWindow<VideoLabBuilder>(RootName);
         if (!window.unsaved) window.catalog = ReadCatalog();
         var existing = GameObject.Find(RootName)?.GetComponent<VideoLabController>();
         if (existing && existing.urls != null && existing.urls.Length > 0)
@@ -75,7 +75,7 @@ public class VideoLabBuilder : EditorWindow
                 message = "Saved. Rebuild to update the scene.";
             }
             using (new EditorGUI.DisabledScope(unsaved))
-                if (GUILayout.Button("Build / replace Video Lab"))
+                if (GUILayout.Button("Build / replace " + RootName))
                 {
                     Build(address);
                     message = "Built. Save the scene to keep it.";
@@ -123,7 +123,7 @@ public class VideoLabBuilder : EditorWindow
         var hosts = data.hosts;
         var previous = GameObject.Find(RootName);
         if (previous && !previous.GetComponent<VideoLabController>())
-            throw new InvalidOperationException("Another object is named Video Lab.");
+            throw new InvalidOperationException($"Another object is named {RootName}.");
         var root = new GameObject(RootName);
         try
         {
@@ -157,9 +157,9 @@ public class VideoLabBuilder : EditorWindow
             throw;
         }
         Undo.IncrementCurrentGroup();
-        Undo.SetCurrentGroupName("Build Video Lab");
+        Undo.SetCurrentGroupName("Build " + RootName);
         if (previous) Undo.DestroyObjectImmediate(previous);
-        Undo.RegisterCreatedObjectUndo(root, "Build Video Lab");
+        Undo.RegisterCreatedObjectUndo(root, "Build " + RootName);
         Selection.activeGameObject = root;
     }
 
@@ -318,10 +318,15 @@ public class VideoLabBuilder : EditorWindow
         {
             Box("Wall", 0, 0, 2600, 1080, "111E2E");
             Box("Viewport", 40, 72, 1664, 936, "060D16");
-            Label("VIDEO LAB    /    1080p     25 FPS", 40, 4, 920, 64, 32, Mint);
+            const string wordmark = "<b>VRC<color=#" + Mint + ">VC</color></b>";
+            var header = Label("Header", 40, 4, 920, 64, 32, Ink);
+            header.supportRichText = true;
+            header.text = wordmark + "    /    1080p     25 FPS";
             Label(host, 960, 4, 530, 64, 30, Muted);
             Key("RU / EN", null, "_Language", 1500, 4, 204, "30547C", false, 62);
-            Label("VIDEO LAB", 40, 425, 1664, 125, 92, Ink, true);
+            var title = Label("Title", 40, 425, 1664, 125, 92, Ink, true);
+            title.supportRichText = true;
+            title.text = wordmark + " — Video Compatibility";
             Translate(Label("Hint", 40, 560, 1664, 70, 42, Muted, true),
                 "Select a clip or run both players", "Выберите ролик или запустите оба плеера");
             lab.progress = Label("Local session", 40, 1010, 1664, 66, 34, Ink);

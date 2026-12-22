@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export local Video Lab snapshots or aggregate reviewed public reports."""
+"""Export local VRCVC snapshots or aggregate reviewed public reports."""
 
 import argparse
 import csv
@@ -93,7 +93,7 @@ def snapshots(log, kinds):
                 continue
             latest[pair] = row
     if not latest:
-        raise ValueError('no complete Video Lab results after the last BEGIN')
+        raise ValueError('no complete VRCVC results after the last BEGIN')
     return list(latest.values())
 
 

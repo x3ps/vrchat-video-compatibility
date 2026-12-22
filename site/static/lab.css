@@ -28,7 +28,8 @@ header { border-bottom: 1px solid var(--line); background: white }
 .mast, footer { justify-content: space-between; gap: 1rem }
 .mast { min-height: 5rem }
 .mast a { text-decoration: none; font-weight: 650; color: var(--ink) }
-.brand { font-size: 1.35rem; letter-spacing: -.05em; gap: .55rem }
+.mast .brand { font-size: 1.65rem; font-weight: 800; letter-spacing: -.04em; gap: .55rem }
+.brand span span { color: #087754 }
 .mast nav { gap: clamp(.5rem, 3vw, 2rem); flex-wrap: wrap }
 .mast nav a { padding-block: .5rem; border-bottom: 3px solid transparent }
 .mast nav [aria-current], .mast nav a:hover { color: var(--violet); border-color: currentColor }

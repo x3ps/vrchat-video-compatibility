@@ -13,9 +13,9 @@ weight = 4
    ```
 
 2. Restore the project's packages with [VRChat Creator Companion or VPM](https://vcc.docs.vrchat.com/vpm/source-control/). Use Unity **2022.3.22f1** with Worlds SDK **3.10.7**. Open `Assets/Scenes/VideoLab.unity` and wait for compilation.
-3. Choose **Tools > Video Lab > Configure**. Select **Use GitHub Pages**, or enter the HTTPS directory containing the files, not a manifest or GitHub source link. The published directory is `https://x3ps.github.io/vrchat-video-compatibility/media/`. For a same-PC check only, run `nix develop ./dev -c videolab-serve` in a separate terminal and choose **Use localhost**. Loopback is not a server for other devices.
+3. Choose **Tools > VRCVC > Configure**. Select **Use GitHub Pages**, or enter the HTTPS directory containing the files, not a manifest or GitHub source link. The published directory is `https://x3ps.github.io/vrchat-video-compatibility/media/`. For a same-PC check only, run `nix develop ./dev -c videolab-serve` in a separate terminal and choose **Use localhost**. Loopback is not a server for other devices.
 4. Review the [hosting catalog]({{< relref "hosting" >}}). For an unconfigured service, enter a stable, public HTTPS address on the listed domain, then choose **Save hosting URLs**. Leave it empty if none is available. The catalog and serialized scene can both be public: never enter passwords, signed URLs, private rooms or access tokens.
-5. Choose **Build / replace Video Lab** and save the scene. Rebuild after changing URLs. Use **Build & Test** in the VRChat SDK with a local VRChat installation to test in the actual client. Unity Play mode and ClientSim can help check controls, not playback compatibility.
+5. Choose **Build / replace VRCVC** and save the scene. Rebuild after changing URLs. Use **Build & Test** in the VRChat SDK with a local VRChat installation to test in the actual client. Unity Play mode and ClientSim can help check controls, not playback compatibility.
 
 ## URL permissions
 
