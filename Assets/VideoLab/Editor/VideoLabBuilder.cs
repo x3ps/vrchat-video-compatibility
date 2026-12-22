@@ -27,7 +27,7 @@ public class VideoLabBuilder : EditorWindow
     private string message;
     private bool unsaved;
 
-    [Serializable] private class Catalog { public string revision, whitelist; public Host[] hosts; }
+    [Serializable] private class Catalog { public string revision, whitelist; public string[] experimental; public Host[] hosts; }
     [Serializable] private class Host { public string id, name, group, domains, kind, url, source; }
     private static Catalog ReadCatalog() => JsonUtility.FromJson<Catalog>(File.ReadAllText(CatalogPath));
 
@@ -59,7 +59,8 @@ public class VideoLabBuilder : EditorWindow
             EditorGUILayout.LabelField(group.ToUpperInvariant(), EditorStyles.boldLabel);
             foreach (var h in catalog.hosts.Where(h => h.group == group))
             {
-                EditorGUILayout.LabelField($"{h.name}   /   {h.kind}   /   {h.domains}", EditorStyles.wordWrappedLabel);
+                string tag = catalog.experimental.Contains(h.id) ? "   /   Experimental" : "";
+                EditorGUILayout.LabelField($"{h.name}{tag}   /   {h.kind}   /   {h.domains}", EditorStyles.wordWrappedLabel);
                 h.url = EditorGUILayout.TextField(h.url);
             }
         }
@@ -133,6 +134,7 @@ public class VideoLabBuilder : EditorWindow
             lab.ids = clips.Select(t => t.id).Concat(hosts.Select(h => h.id)).ToArray();
             lab.names = clips.Select(t => t.id).Concat(hosts.Select(h => h.name)).ToArray();
             lab.kinds = clips.Select(t => "codec").Concat(hosts.Select(h => h.kind)).ToArray();
+            lab.experimental = lab.ids.Select(id => data.experimental.Contains(id)).ToArray();
             lab.groups = clips.Select(t => -1).Concat(hosts.Select(h => Array.IndexOf(Groups, h.group))).ToArray();
             lab.domains = clips.Select(t => location.Authority).Concat(hosts.Select(h =>
                 h.url == "" ? h.domains : new Uri(h.url).Host)).ToArray();

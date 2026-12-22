@@ -14,6 +14,7 @@ public class VideoLabController : UdonSharpBehaviour
     public string[] ids, names, kinds, domains, english, russian;
     public VRCUrl[] urls;
     public int[] smoke, groups;
+    public bool[] experimental;
     public int codecCount;
     public VRCUrlInputField input;
     public Text[] captions, rows, engines;
@@ -152,7 +153,8 @@ public class VideoLabController : UdonSharpBehaviour
         {
             int pair = host * 2 + slot % 2;
             groupLabel.text = GroupName();
-            hosting.text = names[host] + "   ·   " + kinds[host] + "\n" + domains[host] + "\n" +
+            string tag = experimental[host] ? T("   ·   Experimental", "   ·   Эксперимент") : "";
+            hosting.text = names[host] + "   ·   " + kinds[host] + tag + "\n" + domains[host] + "\n" +
                 (group == 0 ? T("VRChat allowlist", "В списке VRChat") : T("Untrusted URL", "Вне списка VRChat")) + "   ·   " +
                 (!Configured(pair) ? T("Not configured · set in Unity", "Нет URL · настройте в Unity") : Outcome(pair));
             if (!Applicable(pair)) hosting.text += T("\nUnity: N/A for live", "\nUnity: эфир неприменим");
